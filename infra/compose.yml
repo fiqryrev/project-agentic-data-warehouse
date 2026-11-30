@@ -132,7 +132,7 @@ services:
     extends:
       file: llm-gateway/service.yml
       service: llm-gateway
-    image: ghcr.io/berriai/litellm:1.111.0@sha256:ce00096d012719d58c52cecfa373f7c6256dd1b0ff08f6fa607e10e9628f1f46
+    image: ghcr.io/berriai/litellm:1.111.1@sha256:83ead050a8e93842f3468a6cad3c43a0abb267915cdc84a0db8354cfd42dfd7c
     profiles: [obs]
     restart: unless-stopped
     command: ["--config", "/app/config.yaml", "--port", "4000"]
@@ -152,7 +152,7 @@ services:
       retries: 30
 
   langfuse-worker:
-    image: langfuse/langfuse-worker:4.83.0@sha256:a6eac4bb99df27dd01a090e63d1a54660ba14044ae5e4c1ef1c883cec5d68ee4
+    image: langfuse/langfuse-worker:4.88.0@sha256:952869378c3fbb322be31d3aeec85034125ff02e3ab26fbb30b3c38d4b25a944
     profiles: [obs]
     restart: unless-stopped
     depends_on: &langfuse-deps
@@ -198,7 +198,7 @@ services:
       REDIS_TLS_ENABLED: "false"
 
   langfuse-web:
-    image: langfuse/langfuse:4.83.0@sha256:a91445265d1f5a13d666ef2f1491a437255fb9e5b7a76525d5543e4a4dc030f3
+    image: langfuse/langfuse:4.88.0@sha256:272161cfd9e46934c693fbcd9ef160b1b7499a38bc4f836fac78cfa77eb46ccc
     profiles: [obs]
     restart: unless-stopped
     depends_on: *langfuse-deps
@@ -219,7 +219,7 @@ services:
       - "127.0.0.1:3001:3000"
 
   langfuse-clickhouse:
-    image: clickhouse/clickhouse-server:26.10.10.3@sha256:b0784219f1821b8a9918732b8e6728dbed9246e13949c46e40d7c2a084d9ef9d
+    image: clickhouse/clickhouse-server:26.11.3.10@sha256:88ddb6e4ee3c73760ed8ea30777d6f993eaa3f9e8062e3605a69f84ed0717258
     profiles: [obs]
     restart: unless-stopped
     user: "101:101"
@@ -239,7 +239,7 @@ services:
 
   langfuse-minio:
     # Chainguard publishes no version tags; pinned by digest (M0).
-    image: cgr.dev/chainguard/minio@sha256:f6243be11aaaa2fe654d260558e2b3fcef50135e78a3abfd0db802b13444f059
+    image: cgr.dev/chainguard/minio@sha256:fdbc0d5b977a24ad86a8525f49c6bec64fe869742f92b9009957e67f80729ae4
     profiles: [obs]
     restart: unless-stopped
     entrypoint: sh
@@ -256,7 +256,7 @@ services:
       retries: 15
 
   langfuse-redis:
-    image: redis:7.4.12@sha256:2e3eb11462c4e3759e6972678dd051d150ff54b1e60714b3c33b701260172a90
+    image: redis:7.4.12@sha256:6b645a37f49b0546582468706b32e71a8b7fbb5ba4583d0f9e27a8004716b738
     profiles: [obs]
     restart: unless-stopped
     # The password is in the environment, never in an argument, so it is not in the process list
@@ -426,7 +426,7 @@ services:
         condition: service_completed_successfully
 
   ao-edge:
-    image: nginx:1.31-alpine@sha256:fb4658584bd9a916ffb6f6e365f97c25cfdb2923801f551ea08356e695f14ff7
+    image: nginx:1.31-alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae
     profiles: [ontology]
     restart: unless-stopped
     networks: [default, ontology]
