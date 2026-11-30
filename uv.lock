@@ -13,12 +13,12 @@ wheels = [
 
 [[package]]
 name = "dbt"
-version = "2.0.12"
+version = "2.0.13"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "mashumaro", extra = ["msgpack"] },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/17/6a/e92066c6293a06835155ccd13d15bf0b7a47b4e1c0b4739d3c7d4ab42ce8/dbt-2.0.12.tar.gz", hash = "sha256:b12c71e1fb10734f310b002892a2a44a98db5c09e9d8671b60b5eb34c235e239", size = 3292, upload-time = "2026-11-16T16:19:28.983Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/58/c3/9dec1603fb0ee2bbda80d65785448f48de0f9b916575ce91eca376570540/dbt-2.0.13.tar.gz", hash = "sha256:e874f7eef50ef7e5f5443e443ced2ce319987c780f838f9e4055d6b105d290f6", size = 3292, upload-time = "2026-11-24T19:29:26.536Z" }
 
 [[package]]
 name = "duckdb"
@@ -323,7 +323,7 @@ requires-dist = [
 ]
 
 [package.metadata.requires-dev]
-dbt = [{ name = "dbt", specifier = "==2.0.12" }]
+dbt = [{ name = "dbt", specifier = "==2.0.13" }]
 dev = [
     { name = "jinja2", specifier = ">=3.1,<4" },
     { name = "pytest", specifier = ">=8" },

@@ -12,7 +12,7 @@ dependencies = [
 
 [dependency-groups]
 dbt = [
-    "dbt==2.0.12",
+    "dbt==2.0.13",
 ]
 dev = [
     # Renders the DAG's templates in tests with the engine Airflow uses (tests/pipeline).
