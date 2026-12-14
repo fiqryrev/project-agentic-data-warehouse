@@ -1,7 +1,7 @@
 # Airflow plus the project's own Python environment (generator, loader, dbt v2).
 # Airflow keeps its own environment; the project runs from /opt/wh-venv through uv, so the two
 # never share packages. Built by infra/compose.yml (profile core).
-FROM apache/airflow:3.4.0-python3.12@sha256:818f94affc5bd7ce0be0cc04f2ace09aa8382e65190a73a08881229ff32700cb
+FROM apache/airflow:3.4.1-python3.12@sha256:b988b8debfe3aa993395fb5d276547e50c0e4dd38f53ecac457cb38586b8e3e7
 
 USER root
 COPY --from=ghcr.io/astral-sh/uv:0.11.8@sha256:3b7b60a81d3c57ef471703e5c83fd4aaa33abcd403596fb22ab07db85ae91347 /uv /usr/local/bin/uv
