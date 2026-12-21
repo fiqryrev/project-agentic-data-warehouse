@@ -57,7 +57,7 @@ x-airflow: &airflow
 
 services:
   airflow-db:
-    image: postgres:17.12-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73
+    image: postgres:17.12-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
     profiles: [core]
     restart: unless-stopped
     environment:
@@ -109,7 +109,7 @@ services:
 
   # --- obs profile (M8): LiteLLM gateway and Langfuse v4; versions from docs/m0-findings.md ---
   obs-db:
-    image: postgres:17.12-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73
+    image: postgres:17.12-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
     profiles: [obs]
     restart: unless-stopped
     environment:
@@ -132,7 +132,7 @@ services:
     extends:
       file: llm-gateway/service.yml
       service: llm-gateway
-    image: ghcr.io/berriai/litellm:1.111.0@sha256:ce00096d012719d58c52cecfa373f7c6256dd1b0ff08f6fa607e10e9628f1f46
+    image: ghcr.io/berriai/litellm:1.114.2@sha256:bbd6a42197374609fba9da8ca2e4a48d96cae2c60662d94ecd4627fe3481bec3
     profiles: [obs]
     restart: unless-stopped
     command: ["--config", "/app/config.yaml", "--port", "4000"]
@@ -152,7 +152,7 @@ services:
       retries: 30
 
   langfuse-worker:
-    image: langfuse/langfuse-worker:4.83.0@sha256:a6eac4bb99df27dd01a090e63d1a54660ba14044ae5e4c1ef1c883cec5d68ee4
+    image: langfuse/langfuse-worker:4.101.0@sha256:870d9eda1a14f7667a13c2078a966a5968e932ac156f23651737d488a7729a85
     profiles: [obs]
     restart: unless-stopped
     depends_on: &langfuse-deps
@@ -198,7 +198,7 @@ services:
       REDIS_TLS_ENABLED: "false"
 
   langfuse-web:
-    image: langfuse/langfuse:4.83.0@sha256:a91445265d1f5a13d666ef2f1491a437255fb9e5b7a76525d5543e4a4dc030f3
+    image: langfuse/langfuse:4.101.0@sha256:4992628a2ba61e49224819c66a7de2aac7a0c7255ee51e1023ee492480ca0a47
     profiles: [obs]
     restart: unless-stopped
     depends_on: *langfuse-deps
@@ -219,7 +219,7 @@ services:
       - "127.0.0.1:3001:3000"
 
   langfuse-clickhouse:
-    image: clickhouse/clickhouse-server:26.10.10.3@sha256:b0784219f1821b8a9918732b8e6728dbed9246e13949c46e40d7c2a084d9ef9d
+    image: clickhouse/clickhouse-server:26.11.23.9@sha256:2a9c32a8ec9f899200b2a7def69829d895274f26bf2651e6c1a6e8970fcda3e7
     profiles: [obs]
     restart: unless-stopped
     user: "101:101"
@@ -239,7 +239,7 @@ services:
 
   langfuse-minio:
     # Chainguard publishes no version tags; pinned by digest (M0).
-    image: cgr.dev/chainguard/minio@sha256:f6243be11aaaa2fe654d260558e2b3fcef50135e78a3abfd0db802b13444f059
+    image: cgr.dev/chainguard/minio@sha256:c20251e189233dc49ed79646784d8ffa01ce5571f9a77754d2a53af0447ab904
     profiles: [obs]
     restart: unless-stopped
     entrypoint: sh
@@ -285,7 +285,7 @@ services:
   # the gateway is its one way to a model. ao-edge publishes the web UI (and its authenticated
 # /api routes) to 127.0.0.1:3000; the backend's own port is never published.
   ao-db:
-    image: pgvector/pgvector:pg17@sha256:b513c48566e4777cd3370451400000c78eda6a08131d68f4c31d4a76f27bd8fd
+    image: pgvector/pgvector:pg17@sha256:5b07d56d9dff59b4dcfa6bb385f1870c9c4a2f30389bab4444e8d361e0739061
     profiles: [ontology]
     restart: unless-stopped
     networks: [ontology]
@@ -370,7 +370,7 @@ services:
   # Turns semantic compile on (opt-in upstream: a missing row means off). Runs once, after the
   # frontend migration has created frontend.configurations; leaves an existing value alone.
   ao-seed:
-    image: pgvector/pgvector:pg17@sha256:b513c48566e4777cd3370451400000c78eda6a08131d68f4c31d4a76f27bd8fd
+    image: pgvector/pgvector:pg17@sha256:5b07d56d9dff59b4dcfa6bb385f1870c9c4a2f30389bab4444e8d361e0739061
     profiles: [ontology]
     networks: [ontology]
     restart: "no"
@@ -426,7 +426,7 @@ services:
         condition: service_completed_successfully
 
   ao-edge:
-    image: nginx:1.31-alpine@sha256:fb4658584bd9a916ffb6f6e365f97c25cfdb2923801f551ea08356e695f14ff7
+    image: nginx:1.31-alpine@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8
     profiles: [ontology]
     restart: unless-stopped
     networks: [default, ontology]
